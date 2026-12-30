@@ -1,0 +1,78 @@
+{
+ "template": "https://github.com/Meridian-15/tauri-ios-without-a-mac",
+ "machine": "Mac mini M6, 12 cores, 16 GB, Xcode 27.3",
+ "jobs": [
+  {
+   "job": "build",
+   "seconds": 106,
+   "startedAt": "2026-12-30T14:10:36Z",
+   "completedAt": "2026-12-30T14:12:22Z",
+   "steps": [
+    {
+     "step": "Set up job",
+     "seconds": 3
+    },
+    {
+     "step": "Set up runner",
+     "seconds": 0
+    },
+    {
+     "step": "Run actions/checkout@v7",
+     "seconds": 3
+    },
+    {
+     "step": "Run actions/setup-node@v7",
+     "seconds": 0
+    },
+    {
+     "step": "Run echo /opt/homebrew/opt/rustup/bin >> \"$GITHUB_PATH\"",
+     "seconds": 0
+    },
+    {
+     "step": "Run ci/clean.sh before",
+     "seconds": 0
+    },
+    {
+     "step": "Run ci/xcode.sh 27",
+     "seconds": 0
+    },
+    {
+     "step": "Run ci/prepare.sh",
+     "seconds": 11
+    },
+    {
+     "step": "Build for iPhone simulator and save screenshot",
+     "seconds": 53
+    },
+    {
+     "step": "Run actions/upload-artifact@v7",
+     "seconds": 2
+    },
+    {
+     "step": "Build unsigned iPhone .ipa",
+     "seconds": 27
+    },
+    {
+     "step": "Run actions/upload-artifact@v7",
+     "seconds": 3
+    },
+    {
+     "step": "Run ci/clean.sh after",
+     "seconds": 0
+    },
+    {
+     "step": "Post Run actions/setup-node@v7",
+     "seconds": 0
+    },
+    {
+     "step": "Post Run actions/checkout@v7",
+     "seconds": 0
+    },
+    {
+     "step": "Complete job",
+     "seconds": 0
+    }
+   ]
+  }
+ ]
+}

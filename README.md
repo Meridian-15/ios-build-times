@@ -26,7 +26,7 @@ The middle one of three runs, in seconds. The M6 and `xcode-27` had Xcode 27.3. 
 
 GitHub's numbers are from [this run](https://github.com/Meridian-15/ios-build-times/actions/runs/52643729975). There, one run can take much longer than the next: the first incremental build of Kingfisher took 336 seconds, the other two 49 and 39. [What the difference means in money, and when GitHub is still the better choice](https://roomier.dev/mac/mac-mini-m6-vs-github-macos-runner?from=github).
 
-**Whole workflows, too:** the complete GitHub Actions jobs of seven app templates, from Flutter to SwiftUI, [on GitHub's Mac and on the M6](whole-workflows/README.md). SwiftUI took 667 seconds there and 78 here.
+**Whole workflows, too:** the complete GitHub Actions jobs of eight app templates, from Flutter to SwiftUI, [on GitHub's Mac and on the M6](whole-workflows/README.md). SwiftUI took 667 seconds there and 78 here, and 56 after one changed line.
 
 ## What it measures
 
