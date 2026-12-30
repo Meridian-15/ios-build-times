@@ -1,0 +1,4 @@
+timestamp_utc,runner_label,chip,cores,mem_gb,macos,xcode,simulator,project,commit,phase,run,seconds,status,free_mem_mb
+"2026-12-30T08:12:09Z","m6-trace","Apple M6",12,16,"27.3.1 (26C91)","27.3 (27C47)","iPhone 18 Pro (iOS.27.3)","netnewswire","0c77501b1874009336b43cb6e473f0efea04eb6f","clean_build",1,20.22,ok,7852
+"2026-12-30T08:12:09Z","m6-trace","Apple M6",12,16,"27.3.1 (26C91)","27.3 (27C47)","iPhone 18 Pro (iOS.27.3)","netnewswire","0c77501b1874009336b43cb6e473f0efea04eb6f","incremental_build",1,6.23,ok,7756
+"2026-12-30T08:12:09Z","m6-trace","Apple M6",12,16,"27.3.1 (26C91)","27.3 (27C47)","iPhone 18 Pro (iOS.27.3)","netnewswire","0c77501b1874009336b43cb6e473f0efea04eb6f","unit_tests",1,8.88,ok,6701

@@ -1,0 +1,15 @@
+timestamp_utc=2026-12-30T08:12:09Z
+runner_label=m6-trace
+chip=Apple M6
+cores=12
+mem_gb=16
+free_mem_start_mb=7161
+free_disk_gb=129
+macos=27.3.1 (26C91)
+xcode=27.3 (27C47)
+xcode_path=/Applications/Xcode.app/Contents/Developer
+simulator=iPhone 18 Pro (iOS.27.3, 191DDD37-83EC-4B15-AE84-901187B40724)
+is_vm=0
+runs=1
+projects=netnewswire
+total_wall_seconds=113.47
