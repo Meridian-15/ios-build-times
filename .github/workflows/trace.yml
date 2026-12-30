@@ -1,0 +1,35 @@
+name: Trace one build
+
+# One clean build with the second of every line, to see where the time goes. No numbers for the table come from here.
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "kingfisher, cocoalumberjack or netnewswire"
+        required: false
+        default: "netnewswire"
+
+permissions:
+  contents: read
+
+jobs:
+  trace:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build once, every line with its second
+        env:
+          RUNNER_LABEL: github-xcode-27-trace
+          BENCH_XCODE: "27.3"
+          BENCH_TRACE: "1"
+          RUNS: "1"
+          PROJECTS: ${{ inputs.project || 'netnewswire' }}
+          OUT_DIR: ${{ runner.temp }}/trace
+        run: ./bench.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trace-github-xcode-27
+          path: ${{ runner.temp }}/trace
+          retention-days: 90

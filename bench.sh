@@ -279,6 +279,15 @@ restore_edit() {
   git -C "$dir" checkout -q -- "$rel_file"
 }
 
+# With BENCH_TRACE=1, every line of a build log starts with the second it came. Without it, the log is written as it is.
+stamp() {
+  if [ "${BENCH_TRACE:-0}" = "1" ]; then
+    perl -MTime::HiRes=time -ne 'BEGIN { $| = 1; $t = time } printf "%.2f\t%s", time - $t, $_'
+  else
+    cat
+  fi
+}
+
 run_xcode_phase() {
   local id="$1" phase="$2" dir="$3" dd="$4" pkg_cache="$5" log="$6"
   local action="build-for-testing"
@@ -302,7 +311,7 @@ run_xcode_phase() {
           CODE_SIGNING_ALLOWED=NO \
           COMPILER_INDEX_STORE_ENABLE=NO \
           "$action"
-      ) >"$log" 2>&1
+      ) 2>&1 | stamp >"$log"
       ;;
     cocoalumberjack)
       (
@@ -317,7 +326,7 @@ run_xcode_phase() {
           CODE_SIGNING_ALLOWED=NO \
           COMPILER_INDEX_STORE_ENABLE=NO \
           "$action"
-      ) >"$log" 2>&1
+      ) 2>&1 | stamp >"$log"
       ;;
     netnewswire)
       (
@@ -335,7 +344,7 @@ run_xcode_phase() {
           'OTHER_SWIFT_FLAGS=$(inherited) -DDEBUG -DSKIP_APP_GROUP_ACCESS' \
           COMPILER_INDEX_STORE_ENABLE=NO \
           "$action"
-      ) >"$log" 2>&1
+      ) 2>&1 | stamp >"$log"
       ;;
   esac
 }
