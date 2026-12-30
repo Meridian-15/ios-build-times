@@ -1,0 +1,15 @@
+timestamp_utc=2026-12-30T02:29:50Z
+runner_label=github-xcode-27-trace
+chip=Apple M1 (Virtual)
+cores=3
+mem_gb=7
+free_mem_start_mb=3004
+free_disk_gb=42
+macos=27.0.1 (26A434)
+xcode=27.3 (27C47)
+xcode_path=/Applications/Xcode_27.3.app/Contents/Developer
+simulator=iPhone Duo (iOS.27.2.iPhone19.4, 76F23A9A-4125-41F1-BB30-303F85A79E46)
+is_vm=1
+runs=1
+projects=netnewswire
+total_wall_seconds=495.89

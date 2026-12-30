@@ -6,7 +6,7 @@ Made by [Roomier](https://roomier.dev/mac/order?for=month&from=github) (Meridian
 
 ## Results, December 30, 2026
 
-The middle one of three runs, in seconds. The M6 and `xcode-27` had Xcode 27.3. `macos-26` had its newest finished one, 26.6, so that column has another compiler, too. Every single run is in [`results/2026-12-30`](results/2026-12-30).
+The middle one of three runs, in seconds. The M6 and `xcode-27` had Xcode 27.3. `macos-26` had its newest finished one, 26.6, so that column has another compiler, too. Every single run is in [`results/2026-12-30`](results/2026-12-30). GitHub's Macs vary from run to run: its three clean builds of NetNewsWire on `xcode-27` took 139, 189 and 210 seconds, and one more that night, [with a log of every second](results/2026-12-30/github-xcode-27-trace), took 129.
 
 **The whole script, downloads included:** 3 min 9 s on the M6, 35 min 9 s on `xcode-27`, 34 min 32 s on `macos-26`.
 
