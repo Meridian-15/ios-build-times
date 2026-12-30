@@ -64,6 +64,7 @@ Optional environment variables:
 - `PROJECTS=kingfisher,cocoalumberjack,netnewswire`: subset of projects to run.
 - `BENCH_XCODE=27.3`: preferred Xcode version (selected via `DEVELOPER_DIR` without `sudo`).
 - `OUT_DIR=./bench-results`: where CSVs and logs go.
+- `BENCH_TRACE=1`: every line of a build log starts with the second it came, so you see where the time goes.
 
 ## GitHub Actions workflow
 
