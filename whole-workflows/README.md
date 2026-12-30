@@ -16,6 +16,23 @@ Seconds from a job's start to its end, by GitHub's own clock, without the wait f
 
 Each number for GitHub leads to its public run. The M6 ran them in a private repository, so its steps and times are here as files.
 
+## On GitHub's Mac, the simulator takes most of it
+
+Taken from the logs of the public runs, one each. The middle column runs from starting the simulator to one picture of the open app, with up to half a minute in which our scripts wait until the app has drawn something.
+
+| Workflow (its run) | Compile for the simulator | Start it, open the app, take a picture | Build for the iPhone, unsigned |
+| --- | --- | --- | --- |
+| [Capacitor](https://github.com/Meridian-15/capacitor-ios-without-a-mac/actions/runs/52648441373) | 51 s | **7 min 28 s** | 1 min 18 s |
+| [React Native with Expo](https://github.com/Meridian-15/react-native-ios-without-a-mac/actions/runs/52659285504) | 3 min 16 s | **7 min 10 s** | 2 min 4 s |
+| [Tauri](https://github.com/Meridian-15/tauri-ios-without-a-mac/actions/runs/52640609948) | 3 min 55 s | **6 min 1 s** | 4 min 2 s |
+| [Kotlin Multiplatform](https://github.com/Meridian-15/kotlin-multiplatform-ios-without-a-mac/actions/runs/52646942115) | 1 min 24 s | **7 min 35 s** | 6 min 36 s |
+| [Flutter](https://github.com/Meridian-15/flutter-ios-without-a-mac/actions/runs/52639945597) | 1 min 48 s | **8 min 19 s** | 1 min 8 s |
+| [Python](https://github.com/Meridian-15/python-ios-without-a-mac/actions/runs/52646925828) | 48 s | **6 min 11 s** | 52 s |
+
+On the M6, compiling and the simulator together took 27 seconds for Capacitor, 33 for Kotlin and for Flutter, and 52 for React Native and for Tauri. SwiftUI isn't in this table, because its workflow runs tests in the simulator, too: on GitHub's Mac, 3 min 30 s passed before the first test began.
+
+If you stay with GitHub's Macs, let pull requests only compile (`xcodebuild build-for-testing`), and start the simulator on `main`.
+
 ## What wasn't the same
 
 - **The simulator.** GitHub starts it on a fresh Mac for every job. On the M6 it had already run before. A Mac of your own keeps that head start, and it's a good part of the difference.
