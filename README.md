@@ -4,6 +4,28 @@ One script builds the same three open-source iOS projects on a Mac mini M6 and o
 
 Made by [Roomier](https://roomier.dev/mac/order?for=month&from=github) (Meridian 15 Ltd., Calgary). We rent out whole Mac mini M6 by the day, week or month, so we have a stake in the answer. That's why the script, the commits and every single run are here to check.
 
+## Results, December 30, 2026
+
+The middle one of three runs, in seconds. The M6 and `xcode-27` had Xcode 27.3. `macos-26` had its newest finished one, 26.6, so that column has another compiler, too. Every single run is in [`results/2026-12-30`](results/2026-12-30).
+
+**The whole script, downloads included:** 3 min 9 s on the M6, 35 min 9 s on `xcode-27`, 34 min 32 s on `macos-26`.
+
+| Project | Step | Mac mini M6 | GitHub `xcode-27` | GitHub `macos-26` | M6 against `xcode-27` |
+| --- | --- | ---: | ---: | ---: | ---: |
+| NetNewsWire | Clean build | 18.20 | 189.39 | 236.50 | 10.4 times |
+| NetNewsWire | Incremental build | 6.22 | 57.62 | 63.49 | 9.3 times |
+| NetNewsWire | Unit tests | 3.43 | 41.24 | 37.86 | 12.0 times |
+| Kingfisher | Clean build | 7.26 | 68.65 | 66.68 | 9.5 times |
+| Kingfisher | Incremental build | 3.83 | 48.76 | 36.73 | 12.7 times |
+| Kingfisher | Unit tests | 7.95 | 33.57 | 95.10 ¹ | 4.2 times |
+| CocoaLumberjack | Clean build | 5.13 | 43.40 | 49.08 | 8.5 times |
+| CocoaLumberjack | Incremental build | 1.57 | 16.03 | 16.65 | 10.2 times |
+| CocoaLumberjack | Unit tests | 1.21 | 7.68 | 13.51 | 6.3 times |
+
+¹ One of three runs failed, with 2 of 705 tests, so this is the middle of the other two.
+
+GitHub's numbers are from [this run](https://github.com/Meridian-15/ios-build-times/actions/runs/52643729975). There, one run can take much longer than the next: the first incremental build of Kingfisher took 336 seconds, the other two 49 and 39. [What the difference means in money, and when GitHub is still the better choice](https://roomier.dev/mac/mac-mini-m6-vs-github-macos-runner?from=github).
+
 ## What it measures
 
 For each project, dependencies are cloned and resolved before the clock starts. Each iteration uses a clean `DerivedData` folder of its own, runs three times, and reports the median (middle value):

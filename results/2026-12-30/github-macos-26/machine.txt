@@ -1,0 +1,15 @@
+timestamp_utc=2026-12-30T01:44:02Z
+runner_label=github-macos-26
+chip=Apple M1 (Virtual)
+cores=3
+mem_gb=7
+free_mem_start_mb=3138
+free_disk_gb=96
+macos=26.7.3 (25G342)
+xcode=26.6 (17F113)
+xcode_path=/Applications/Xcode_26.6.app/Contents/Developer
+simulator=iPhone 17 Pro (iOS.26.5, 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F)
+is_vm=1
+runs=3
+projects=kingfisher,cocoalumberjack,netnewswire
+total_wall_seconds=2072.42

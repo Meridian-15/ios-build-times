@@ -1,0 +1,15 @@
+timestamp_utc=2026-12-30T00:33:52Z
+runner_label=roomier-mac-mini-m6-16gb
+chip=Apple M6
+cores=12
+mem_gb=16
+free_mem_start_mb=6929
+free_disk_gb=120
+macos=27.3.1 (26C91)
+xcode=27.3 (27C47)
+xcode_path=/Applications/Xcode.app/Contents/Developer
+simulator=iPhone 18 Pro (iOS.27.3, A741AF5E-0846-43F6-B00A-49E94EC4198B)
+is_vm=0
+runs=3
+projects=kingfisher,cocoalumberjack,netnewswire
+total_wall_seconds=188.61

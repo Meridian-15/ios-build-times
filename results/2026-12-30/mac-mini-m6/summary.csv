@@ -1,0 +1,10 @@
+runner_label,chip,cores,mem_gb,macos,xcode,simulator,project,phase,runs_ok,runs_total,median_s,min_s,max_s,values_s
+roomier-mac-mini-m6-16gb,Apple M6,12,16,27.3.1 (26C91),27.3 (27C47),iPhone 18 Pro (iOS.27.3),kingfisher,clean_build,3,3,7.26,7.24,7.28,7.24;7.26;7.28
+roomier-mac-mini-m6-16gb,Apple M6,12,16,27.3.1 (26C91),27.3 (27C47),iPhone 18 Pro (iOS.27.3),kingfisher,incremental_build,3,3,3.83,3.78,3.87,3.78;3.83;3.87
+roomier-mac-mini-m6-16gb,Apple M6,12,16,27.3.1 (26C91),27.3 (27C47),iPhone 18 Pro (iOS.27.3),kingfisher,unit_tests,3,3,7.95,7.81,10.42,7.81;7.95;10.42
+roomier-mac-mini-m6-16gb,Apple M6,12,16,27.3.1 (26C91),27.3 (27C47),iPhone 18 Pro (iOS.27.3),cocoalumberjack,clean_build,3,3,5.13,5.13,5.31,5.13;5.13;5.31
+roomier-mac-mini-m6-16gb,Apple M6,12,16,27.3.1 (26C91),27.3 (27C47),iPhone 18 Pro (iOS.27.3),cocoalumberjack,incremental_build,3,3,1.57,1.38,1.57,1.38;1.57;1.57
+roomier-mac-mini-m6-16gb,Apple M6,12,16,27.3.1 (26C91),27.3 (27C47),iPhone 18 Pro (iOS.27.3),cocoalumberjack,unit_tests,3,3,1.21,1.20,1.21,1.20;1.21;1.21
+roomier-mac-mini-m6-16gb,Apple M6,12,16,27.3.1 (26C91),27.3 (27C47),iPhone 18 Pro (iOS.27.3),netnewswire,clean_build,3,3,18.20,17.38,19.92,17.38;18.20;19.92
+roomier-mac-mini-m6-16gb,Apple M6,12,16,27.3.1 (26C91),27.3 (27C47),iPhone 18 Pro (iOS.27.3),netnewswire,incremental_build,3,3,6.22,6.18,6.45,6.18;6.22;6.45
+roomier-mac-mini-m6-16gb,Apple M6,12,16,27.3.1 (26C91),27.3 (27C47),iPhone 18 Pro (iOS.27.3),netnewswire,unit_tests,3,3,3.43,3.36,4.42,3.36;3.43;4.42

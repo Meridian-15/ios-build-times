@@ -1,0 +1,10 @@
+runner_label,chip,cores,mem_gb,macos,xcode,simulator,project,phase,runs_ok,runs_total,median_s,min_s,max_s,values_s
+github-xcode-27,Apple M1 (Virtual),3,7,27.0.1 (26A434),27.3 (27C47),iPhone Duo (iOS.27.2.iPhone19.4),kingfisher,clean_build,3,3,68.65,68.14,190.34,68.14;68.65;190.34
+github-xcode-27,Apple M1 (Virtual),3,7,27.0.1 (26A434),27.3 (27C47),iPhone Duo (iOS.27.2.iPhone19.4),kingfisher,incremental_build,3,3,48.76,38.57,335.99,38.57;48.76;335.99
+github-xcode-27,Apple M1 (Virtual),3,7,27.0.1 (26A434),27.3 (27C47),iPhone Duo (iOS.27.2.iPhone19.4),kingfisher,unit_tests,3,3,33.57,33.32,58.16,33.32;33.57;58.16
+github-xcode-27,Apple M1 (Virtual),3,7,27.0.1 (26A434),27.3 (27C47),iPhone Duo (iOS.27.2.iPhone19.4),cocoalumberjack,clean_build,3,3,43.40,43.33,47.25,43.33;43.40;47.25
+github-xcode-27,Apple M1 (Virtual),3,7,27.0.1 (26A434),27.3 (27C47),iPhone Duo (iOS.27.2.iPhone19.4),cocoalumberjack,incremental_build,3,3,16.03,9.62,23.11,9.62;16.03;23.11
+github-xcode-27,Apple M1 (Virtual),3,7,27.0.1 (26A434),27.3 (27C47),iPhone Duo (iOS.27.2.iPhone19.4),cocoalumberjack,unit_tests,3,3,7.68,7.07,9.68,7.07;7.68;9.68
+github-xcode-27,Apple M1 (Virtual),3,7,27.0.1 (26A434),27.3 (27C47),iPhone Duo (iOS.27.2.iPhone19.4),netnewswire,clean_build,3,3,189.39,139.28,210.49,139.28;189.39;210.49
+github-xcode-27,Apple M1 (Virtual),3,7,27.0.1 (26A434),27.3 (27C47),iPhone Duo (iOS.27.2.iPhone19.4),netnewswire,incremental_build,3,3,57.62,50.81,61.42,50.81;57.62;61.42
+github-xcode-27,Apple M1 (Virtual),3,7,27.0.1 (26A434),27.3 (27C47),iPhone Duo (iOS.27.2.iPhone19.4),netnewswire,unit_tests,3,3,41.24,36.80,76.14,36.80;41.24;76.14
