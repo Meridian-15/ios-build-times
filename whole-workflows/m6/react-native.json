@@ -1,0 +1,82 @@
+{
+ "template": "https://github.com/Meridian-15/react-native-ios-without-a-mac",
+ "machine": "Mac mini M6, 12 cores, 16 GB, Xcode 27.3",
+ "jobs": [
+  {
+   "job": "build",
+   "seconds": 205,
+   "startedAt": "2026-12-30T08:17:03Z",
+   "completedAt": "2026-12-30T08:20:28Z",
+   "steps": [
+    {
+     "step": "Set up job",
+     "seconds": 31
+    },
+    {
+     "step": "Set up runner",
+     "seconds": 0
+    },
+    {
+     "step": "Run actions/checkout@v7",
+     "seconds": 2
+    },
+    {
+     "step": "Run actions/setup-node@v7",
+     "seconds": 5
+    },
+    {
+     "step": "Cache npm and CocoaPods",
+     "seconds": 0
+    },
+    {
+     "step": "Run ci/clean.sh before",
+     "seconds": 1
+    },
+    {
+     "step": "Run ci/xcode.sh 27",
+     "seconds": 0
+    },
+    {
+     "step": "Run ci/prepare.sh",
+     "seconds": 45
+    },
+    {
+     "step": "Build Release simulator app (no Metro) and save screenshot",
+     "seconds": 52
+    },
+    {
+     "step": "Run actions/upload-artifact@v7",
+     "seconds": 2
+    },
+    {
+     "step": "Build unsigned iPhone .ipa",
+     "seconds": 24
+    },
+    {
+     "step": "Run actions/upload-artifact@v7",
+     "seconds": 3
+    },
+    {
+     "step": "Run ci/clean.sh after",
+     "seconds": 0
+    },
+    {
+     "step": "Post Cache npm and CocoaPods",
+     "seconds": 34
+    },
+    {
+     "step": "Post Run actions/setup-node@v7",
+     "seconds": 0
+    },
+    {
+     "step": "Post Run actions/checkout@v7",
+     "seconds": 0
+    },
+    {
+     "step": "Complete job",
+     "seconds": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "template": "https://github.com/Meridian-15/kotlin-multiplatform-ios-without-a-mac",
+ "machine": "Mac mini M6, 12 cores, 16 GB, Xcode 27.3",
+ "jobs": [
+  {
+   "job": "build",
+   "seconds": 304,
+   "startedAt": "2026-12-30T08:25:54Z",
+   "completedAt": "2026-12-30T08:30:58Z",
+   "steps": [
+    {
+     "step": "Set up job",
+     "seconds": 38
+    },
+    {
+     "step": "Set up runner",
+     "seconds": 0
+    },
+    {
+     "step": "Run actions/checkout@v7",
+     "seconds": 3
+    },
+    {
+     "step": "Run actions/setup-java@v6",
+     "seconds": 8
+    },
+    {
+     "step": "Run gradle/actions/setup-gradle@v6",
+     "seconds": 2
+    },
+    {
+     "step": "Run ci/clean.sh before",
+     "seconds": 1
+    },
+    {
+     "step": "Run ci/xcode.sh 27",
+     "seconds": 0
+    },
+    {
+     "step": "Run shared Kotlin tests on iOS simulator",
+     "seconds": 130
+    },
+    {
+     "step": "Run actions/upload-artifact@v7",
+     "seconds": 1
+    },
+    {
+     "step": "Build Compose iOS app for simulator and save screenshot",
+     "seconds": 33
+    },
+    {
+     "step": "Run actions/upload-artifact@v7",
+     "seconds": 2
+    },
+    {
+     "step": "Build unsigned Release iPhone .ipa",
+     "seconds": 77
+    },
+    {
+     "step": "Run actions/upload-artifact@v7",
+     "seconds": 3
+    },
+    {
+     "step": "Post Run gradle/actions/setup-gradle@v6",
+     "seconds": 0
+    },
+    {
+     "step": "Post Run actions/setup-java@v6",
+     "seconds": 0
+    },
+    {
+     "step": "Post Run actions/checkout@v7",
+     "seconds": 1
+    },
+    {
+     "step": "Complete job",
+     "seconds": 0
+    }
+   ]
+  }
+ ]
+}

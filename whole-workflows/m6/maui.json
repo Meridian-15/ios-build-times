@@ -1,0 +1,94 @@
+{
+ "template": "https://github.com/Meridian-15/maui-ios-without-mac",
+ "machine": "Mac mini M6, 12 cores, 16 GB, Xcode 27.3",
+ "jobs": [
+  {
+   "job": "unsigned",
+   "seconds": 102,
+   "startedAt": "2026-12-30T08:39:11Z",
+   "completedAt": "2026-12-30T08:40:53Z",
+   "steps": [
+    {
+     "step": "Set up job",
+     "seconds": 4
+    },
+    {
+     "step": "Set up runner",
+     "seconds": 0
+    },
+    {
+     "step": "Run actions/checkout@v7.0.1",
+     "seconds": 1
+    },
+    {
+     "step": "Run ci/xcode.sh \"27.3\"",
+     "seconds": 0
+    },
+    {
+     "step": "Run ci/install-dotnet.sh \"11.0.101\" \"11.0.101.2\" maui",
+     "seconds": 59
+    },
+    {
+     "step": "Run ci/build-unsigned.sh \"TinyMaui/TinyMaui.csproj\" \"net11.0-ios\"",
+     "seconds": 29
+    },
+    {
+     "step": "Run actions/upload-artifact@v7.0.2",
+     "seconds": 5
+    },
+    {
+     "step": "Post Run actions/checkout@v7.0.1",
+     "seconds": 1
+    },
+    {
+     "step": "Complete job",
+     "seconds": 0
+    }
+   ]
+  },
+  {
+   "job": "simulator",
+   "seconds": 56,
+   "startedAt": "2026-12-30T08:40:56Z",
+   "completedAt": "2026-12-30T08:41:52Z",
+   "steps": [
+    {
+     "step": "Set up job",
+     "seconds": 15
+    },
+    {
+     "step": "Set up runner",
+     "seconds": 0
+    },
+    {
+     "step": "Run actions/checkout@v7.0.1",
+     "seconds": 1
+    },
+    {
+     "step": "Run ci/xcode.sh \"27.3\"",
+     "seconds": 0
+    },
+    {
+     "step": "Run ci/install-dotnet.sh \"11.0.101\" \"11.0.101.2\" maui",
+     "seconds": 7
+    },
+    {
+     "step": "Run ci/simulator.sh \"TinyMaui/TinyMaui.csproj\" \"net11.0-ios\" iossimulator-arm64",
+     "seconds": 28
+    },
+    {
+     "step": "Run actions/upload-artifact@v7.0.2",
+     "seconds": 2
+    },
+    {
+     "step": "Post Run actions/checkout@v7.0.1",
+     "seconds": 0
+    },
+    {
+     "step": "Complete job",
+     "seconds": 0
+    }
+   ]
+  }
+ ]
+}
