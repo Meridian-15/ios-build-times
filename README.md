@@ -1,8 +1,8 @@
-# How much faster is a Mac mini M6 than GitHub's macOS runner?
+# iOS build times: a Mac mini M6 and GitHub's Mac runners, measured the same way
 
-One script that times the same three real open-source iOS projects on both a Mac mini M6 and GitHub's hosted macOS runners (`xcode-27` and `macos-26`), with pinned commits, pre-fetched dependencies, three measured runs per step, and CSV output so anyone can verify or repeat the numbers.
+One script builds the same three open-source iOS projects on a Mac mini M6 and on GitHub's own Macs (`xcode-27` and `macos-26`). Every commit is pinned, packages are fetched before the clock starts, each step runs three times, and the middle time counts. Run it on your own Mac to see where yours stands.
 
-Built and maintained by [Roomier](https://roomier.dev/mac/order?for=month) (Meridian 15 Ltd., Calgary). We rent dedicated Mac mini M6 machines in Calgary (12 cores, 16 GB RAM, Xcode 27.3 and the iOS Simulator preinstalled, US$139/month, US$59/week, US$15/day, leave any day and pay only for the days you had it; private repositories only as a GitHub runner).
+Made by [Roomier](https://roomier.dev/mac/order?for=month&from=github) (Meridian 15 Ltd., Calgary). We rent out whole Mac mini M6 by the day, week or month, so we have a stake in the answer. That's why the script, the commits and every single run are here to check.
 
 ## What it measures
 
@@ -49,11 +49,11 @@ Optional environment variables:
 
 ## What differs between the two sides
 
-A fair comparison names every difference up front:
-- **CPU and RAM**: GitHub's standard Apple Silicon runners (`macos-26`, `xcode-27`) are 3-core M1 virtual machines with 7 GB RAM and 14 GB SSD ([GitHub-hosted runners reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)). A Mac mini M6 has 12 cores and 16 GB RAM on bare metal with no other tenant on the machine.
-- **Xcode version**: GitHub's `xcode-27` image ships Xcode 27.3 (alongside 27.1 default), which matches Xcode 27.3 on our M6. GitHub's `macos-26` image stops at Xcode 26.6, so `macos-26` numbers use a different compiler and SDK; every CSV row records the exact Xcode version and build number.
-- **Caches and virtualization**: GitHub runners start from a fresh VM every job and share physical hosts with other tenants. Both sides here wipe `DerivedData` before every clean build so neither side gets a warm-cache advantage on `clean_build`.
-- **When to stay on GitHub**: standard macOS runners are free on public repositories. On private repositories, compare your actual monthly billed minutes against a flat monthly Mac before switching.
+What is not the same on both sides:
+- **Cores and memory**: GitHub's standard Apple silicon runners (`macos-26`, `xcode-27`) give a job 3 cores of an M1, 7 GB of memory and 14 GB of disk ([GitHub's reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)). The Mac mini M6 has 12 cores and 16 GB, and nobody else is on it.
+- **Xcode**: GitHub's `xcode-27` image has Xcode 27.3, the same as our M6. Its `macos-26` image stops at Xcode 26.6, so those numbers come from another compiler and SDK. Every row of the CSV names the exact Xcode.
+- **Caches**: GitHub's runners start clean for every job. Here both sides delete `DerivedData` before every clean build, so neither has a head start.
+- **When GitHub is the better choice**: its standard Mac runners are free in public repositories, and with only a few builds a week they cost less in private ones too. Count your billed minutes first: [gh-mac-minutes](https://github.com/Meridian-15/gh-mac-minutes) does it for free.
 
 ## License
 
