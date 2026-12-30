@@ -1,0 +1,72 @@
+name: iOS build benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Measured iterations per project (median reported)"
+        required: false
+        default: "3"
+      projects:
+        description: "Comma-separated projects (kingfisher,cocoalumberjack,netnewswire)"
+        required: false
+        default: "kingfisher,cocoalumberjack,netnewswire"
+  schedule:
+    # Weekly on Sundays at 06:00 UTC
+    - cron: "0 6 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-build-benchmark-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: xcode-27
+            label: github-xcode-27
+            xcode: "27.3"
+          - runner: macos-26
+            label: github-macos-26
+            xcode: ""
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run benchmark
+        env:
+          RUNNER_LABEL: ${{ matrix.label }}
+          BENCH_XCODE: ${{ matrix.xcode }}
+          RUNS: ${{ inputs.runs || '3' }}
+          PROJECTS: ${{ inputs.projects || 'kingfisher,cocoalumberjack,netnewswire' }}
+          OUT_DIR: ${{ runner.temp }}/bench-results-${{ matrix.label }}
+        run: |
+          chmod +x bench.sh
+          ./bench.sh
+
+      - name: Write job summary
+        if: always()
+        env:
+          OUT_DIR: ${{ runner.temp }}/bench-results-${{ matrix.label }}
+        run: |
+          if [ -f "$OUT_DIR/summary.md" ]; then
+            cat "$OUT_DIR/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Benchmark did not produce summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload CSV and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.label }}
+          path: ${{ runner.temp }}/bench-results-${{ matrix.label }}
+          if-no-files-found: warn
+          retention-days: 30
